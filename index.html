@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VBLOCKIN TOP UP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b14;color:white;font-family:Arial}
+header{padding:22px;background:#171326;border-bottom:1px solid #39304d}
+.logo{font-size:24px;font-weight:bold;color:#a78bfa}
+header p{color:#aaa;font-size:12px}
+main{max-width:600px;margin:auto;padding:18px}
+.hero{padding:25px;background:linear-gradient(130deg,#6428a9,#19152e);border-radius:18px}
+.hero h1{font-size:27px}
+.hero p{color:#ddd}
+h2{font-size:19px;margin-top:25px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.game{padding:19px 8px;border:1px solid #443653;background:#1b1828;color:white;border-radius:12px;font-weight:bold}
+.game.active{border:2px solid #a78bfa;background:#302044}
+.panel{background:#191725;padding:18px;border-radius:15px;margin-top:18px}
+label{display:block;margin:15px 0 7px;font-size:14px}
+input,select{width:100%;padding:13px;background:#0e0d16;color:white;border:1px solid #51445f;border-radius:9px;font-size:15px}
+button{cursor:pointer}
+.submit{width:100%;padding:15px;background:#8b5cf6;color:white;border:0;border-radius:10px;font-weight:bold;margin-top:22px}
+.price{color:#c4b5fd;font-weight:bold;font-size:22px}
+footer{text-align:center;padding:30px;color:#888;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">VBLOCKIN TOP UP</div>
+<p>TOP UP GAME FAVORITMU</p>
+</header>
+
+<main>
+<section class="hero">
+<h1>TOP UP GAME</h1>
+<p>Selamat datang di VBLOCKIN TOP UP. Pilih game favoritmu dan pesan dengan mudah!</p>
+</section>
+
+<h2>PILIH GAME</h2>
+<div class="games">
+<button class="game active" onclick="pilih('Mobile Legends',this)">⚔️<br>Mobile Legends</button>
+<button class="game" onclick="pilih('Free Fire',this)">🔥<br>Free Fire</button>
+<button class="game" onclick="pilih('Roblox',this)">🎮<br>Roblox</button>
+<button class="game" onclick="pilih('PUBG Mobile',this)">🪖<br>PUBG Mobile</button>
+</div>
+
+<div class="panel">
+<h2>FORM PEMBELIAN</h2>
+<label>Game</label>
+<input id="game" value="Mobile Legends" readonly>
+
+<label>User ID / Player ID</label>
+<input id="userid" placeholder="Masukkan ID game">
+
+<label>Server ID (jika diperlukan)</label>
+<input id="server" placeholder="Masukkan Server ID">
+
+<label>Pilih nominal</label>
+<select id="nominal" onchange="ubahHarga()"></select>
+
+<label>Harga contoh</label>
+<div class="price" id="harga">Rp20.000</div>
+
+<button class="submit" onclick="pesan()">BUAT PESANAN</button>
+</div>
+
+<footer>
+VBLOCKIN TOP UP © 2026<br>
+Website Top Up Game
+</footer>
+</main>
+
+<script>
+const produk={
+"Mobile Legends":[
+["86 Diamond",20000],
+["172 Diamond",39000],
+["257 Diamond",58000],
+["344 Diamond",77000]],
+"Free Fire":[
+["70 Diamond",10000],
+["140 Diamond",20000],
+["355 Diamond",49000],
+["720 Diamond",95000]],
+"Roblox":[
+["80 Robux",15000],
+["160 Robux",30000],
+["400 Robux",70000],
+["800 Robux",140000]],
+"PUBG Mobile":[
+["60 UC",15000],
+["325 UC",75000],
+["660 UC",145000],
+["1800 UC",370000]]
+};
+
+function pilih(nama,btn){
+document.getElementById("game").value=nama;
+document.querySelectorAll(".game").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+isiNominal();
+}
+
+function isiNominal(){
+let game=document.getElementById("game").value;
+let select=document.getElementById("nominal");
+select.innerHTML="";
+produk[game].forEach((p,i)=>{
+let op=new Option(p[0],i);
+select.add(op);
+});
+ubahHarga();
+}
+
+function ubahHarga(){
+let game=document.getElementById("game").value;
+let index=document.getElementById("nominal").value;
+let harga=produk[game][index][1];
+document.getElementById("harga").innerText=
+"Rp"+harga.toLocaleString("id-ID");
+}
+
+function pesan(){
+let game=document.getElementById("game").value;
+let id=document.getElementById("userid").value.trim();
+let server=document.getElementById("server").value.trim();
+let index=document.getElementById("nominal").value;
+let item=produk[game][index];
+if(!id){alert("Masukkan User ID terlebih dahulu!");return;}
+let total=item[1].toLocaleString("id-ID");
+alert("RINGKASAN PESANAN\n\nGame: "+game+
+"\nUser ID: "+id+
+"\nServer ID: "+server+
+"\nProduk: "+item[0]+
+"\nHarga contoh: Rp"+total+
+"\n\nIni masih DEMO. Belum ada pembayaran atau pengiriman otomatis.");
+}
+isiNominal();
+</script>
+</body>
+                                   </html>
