@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080d18">
-<title>VBREP TOP UP </title>
+<title>VBREP TOP UP — Top Up Game</title>
 <style>
 :root{--bg:#070b13;--panel:#101827;--panel2:#131e30;--line:#26344b;--blue:#3187ff;--orange:#ff8a25;--text:#f3f6fb;--muted:#9aa9bf}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#142b50 0,transparent 42%),var(--bg);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;color:var(--text)}
@@ -21,18 +21,18 @@ header{position:sticky;top:0;z-index:10;background:#080d17eF;backdrop-filter:blu
 .hero p{color:var(--muted);max-width:550px;line-height:1.7}.heroActions{display:flex;gap:12px;flex-wrap:wrap;margin-top:23px}.heroStats{display:flex;gap:24px;margin-top:28px;flex-wrap:wrap}.stat strong{display:block;font-size:20px}.stat small{color:var(--muted)}
 .section{padding:25px 0 38px}.sectionHead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}.sectionHead h2{margin:0;font-size:25px}.sectionHead p{margin:7px 0 0;color:var(--muted);font-size:14px}
 .search{background:#0e1725;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:white;width:min(300px,100%);outline:none}.search:focus{border-color:var(--blue)}
-.games{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.game{border:1px solid var(--line);background:linear-gradient(160deg,#141e2e,#0e1522);border-radius:18px;overflow:hidden;cursor:pointer;transition:.2s;position:relative}.game:hover{transform:translateY(-4px);border-color:#4779bc}.game.selected{border-color:var(--blue);box-shadow:0 0 0 2px #3187ff35}.gameArt{height:150px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 17px}.filter{background:#101827;border:1px solid var(--line);color:#c6d4e6;border-radius:99px;padding:8px 13px;font-size:12px;font-weight:800;cursor:pointer}.filter.active{background:#16345a;border-color:#398bff;color:#d8e9ff}.game{border:1px solid var(--line);background:linear-gradient(160deg,#141e2e,#0e1522);border-radius:18px;overflow:hidden;cursor:pointer;transition:.2s;position:relative}.game:hover{transform:translateY(-4px);border-color:#4779bc}.game.selected{border-color:var(--blue);box-shadow:0 0 0 2px #3187ff35}.gameArt{height:158px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2))}
 .gameArt:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff22;border-radius:50%;box-shadow:0 0 0 20px #ffffff08,0 0 0 45px #ffffff05}
 .gameEmoji{font-size:43px;filter:drop-shadow(0 8px 7px #0007);z-index:1;position:absolute;top:15px}.gameArt b{position:relative;z-index:2;max-width:92%;text-align:center;font-size:clamp(13px,1.6vw,17px);line-height:1.15;letter-spacing:1px;text-shadow:0 3px 9px #000,0 1px 2px #000;font-weight:1000;padding:9px 12px;border-radius:10px;background:#06101bb5;border:1px solid #ffffff30;backdrop-filter:blur(4px);overflow-wrap:anywhere}
-.gameInfo{padding:14px}.gameInfo h3{font-size:15px;margin:0 0 5px}.gameInfo small{color:var(--muted)}.badge{display:inline-block;font-size:10px;background:#1a2c45;color:#91c4ff;border-radius:6px;padding:5px 7px;margin-top:9px;font-weight:800}
+.gameInfo{padding:14px}.gameInfo h3{font-size:15px}.gameInfo .badge{letter-spacing:.5px}.gameInfo h3{font-size:15px;margin:0 0 5px}.gameInfo small{color:var(--muted)}.badge{display:inline-block;font-size:10px;background:#1a2c45;color:#91c4ff;border-radius:6px;padding:5px 7px;margin-top:9px;font-weight:800}
 .layout{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}.formCard,.summary{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:20px}.formCard h3,.summary h3{margin:0 0 17px;font-size:18px}.field{margin-bottom:17px}.field label{display:block;color:#d9e3f0;font-weight:700;font-size:13px;margin-bottom:8px}.field input{width:100%;border:1px solid var(--line);border-radius:11px;background:#09111d;color:white;padding:13px;outline:none}.field input:focus{border-color:var(--blue)}.hint{font-size:12px;color:var(--muted);margin-top:7px}
 .nominals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.nominal{background:#0c1421;border:1px solid var(--line);border-radius:12px;color:white;padding:12px 8px;cursor:pointer;text-align:center}.nominal:hover,.nominal.active{border-color:var(--blue);background:#142641}.nominal strong{display:block;font-size:14px}.nominal small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
 .payments{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.pay{padding:11px 8px;border:1px solid var(--line);background:#0c1421;color:#dce6f4;border-radius:11px;cursor:pointer;font-weight:700;font-size:12px}.pay.active{border-color:var(--orange);background:#2a1b13;color:#ffc38a}
 .summary{position:sticky;top:92px}.summaryRow{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #202c3d;color:var(--muted);font-size:13px}.summaryRow strong{color:white;text-align:right}.total{font-size:22px;color:var(--orange)!important}.summary .btn{width:100%;margin-top:15px}.notice{background:#101e31;border:1px solid #263e5c;color:#a9c8ee;border-radius:12px;padding:12px;font-size:12px;line-height:1.6;margin-top:13px}
-footer{border-top:1px solid #1d2a3c;padding:25px 0;color:var(--muted);font-size:13px;margin-top:25px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.howgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.howcard{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:18px}.howcard .ico{font-size:26px}.howcard h3{font-size:14px;margin:9px 0 6px}.howcard p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}.empty{grid-column:1/-1;padding:30px;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}footer{border-top:1px solid #1d2a3c;padding:25px 0;color:var(--muted);font-size:13px;margin-top:25px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);width:min(500px,calc(100% - 28px));background:#101c2c;border:1px solid #315177;border-radius:16px;padding:18px;z-index:20;box-shadow:0 18px 50px #0008;display:none}.toast.show{display:block}.toast h3{margin:0 0 8px}.toast p{margin:5px 0;color:#c0cede;font-size:13px}.toast button{margin-top:12px}
 @media(max-width:900px){.games{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:1fr}.summary{position:static}}
-@media(max-width:620px){.wrap{padding:0 15px}.nav{height:64px}nav{display:none}.hero{padding:25px 0}.heroBox{padding:23px}.hero h1{font-size:37px}.games{grid-template-columns:repeat(2,1fr);gap:11px}.gameArt{height:130px}.gameEmoji{font-size:38px}.gameInfo{padding:12px}.sectionHead{align-items:start;flex-direction:column}.search{width:100%}.nominals{grid-template-columns:repeat(2,1fr)}.payments{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.howgrid{grid-template-columns:1fr}.wrap{padding:0 15px}.nav{height:64px}nav{display:none}.hero{padding:25px 0}.heroBox{padding:23px}.hero h1{font-size:37px}.games{grid-template-columns:repeat(2,1fr);gap:11px}.gameArt{height:130px}.gameEmoji{font-size:38px}.gameInfo{padding:12px}.sectionHead{align-items:start;flex-direction:column}.search{width:100%}.nominals{grid-template-columns:repeat(2,1fr)}.payments{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -47,10 +47,10 @@ footer{border-top:1px solid #1d2a3c;padding:25px 0;color:var(--muted);font-size:
  <h1>TOP UP GAME<br><em>JADI LEBIH MUDAH.</em></h1>
  <p>Isi ulang game favoritmu dengan proses simpel. Pilih game, nominal, dan metode pembayaran untuk melihat ringkasan pesanan.</p>
  <div class="heroActions"><a class="btn orange" href="#games">Pilih Game</a><a class="btn" href="#order">Mulai Top Up</a></div>
- <div class="heroStats"><div class="stat"><strong>24/7</strong><small>Layanan online</small></div><div class="stat"><strong>6+</strong><small>Game populer</small></div><div class="stat"><strong>Simple</strong><small>Proses pemesanan</small></div></div>
+ <div class="heroStats"><div class="stat"><strong>24/7</strong><small>Layanan online</small></div><div class="stat"><strong>8</strong><small>Katalog game</small></div><div class="stat"><strong>Simple</strong><small>Proses pemesanan</small></div></div>
 </div></section>
 <section class="section" id="games"><div class="sectionHead"><div><h2>Pilih Game Favorit</h2><p>Pilih kartu game untuk memulai pesanan.</p></div><input class="search" id="search" placeholder="Cari game..." aria-label="Cari game"></div>
-<div class="games" id="gameGrid"></div>
+<div class="filters"><button class="filter active" data-filter="all">Semua Game</button><button class="filter" data-filter="mobile">Mobile</button><button class="filter" data-filter="pc">PC / Lainnya</button></div><div class="games" id="gameGrid"></div>
 </section>
 <section class="section" id="order"><div class="sectionHead"><div><h2>Form Top Up</h2><p>Masukkan detail akun dan pilih paket yang tersedia.</p></div></div>
 <div class="layout"><div class="formCard">
@@ -70,30 +70,31 @@ footer{border-top:1px solid #1d2a3c;padding:25px 0;color:var(--muted);font-size:
 <div class="notice">Demo website: tombol pesanan hanya menampilkan ringkasan. Belum memproses pembayaran, menyimpan data, atau mengirim pesanan ke admin.</div>
 </aside></div></section>
 </main>
-<footer><div class="wrap foot"><span><b>VBReP TOP UP</b> — Game top up storefront demo</span><span>© 2026 VBReP. UI demo.</span></div></footer>
+<footer><div class="wrap foot"><span><b>VBReP TOP UP</b> — Game top up storefront demo • Fast, Easy, Gaming</span><span>© 2026 VBReP. UI demo.</span></div></footer>
 <div class="toast" id="toast"><h3>Ringkasan Pesanan</h3><div id="toastContent"></div><button class="btn" onclick="document.getElementById('toast').classList.remove('show')">Tutup</button></div>
 <script>
 const games=[
  {name:"Mobile Legends",logo:"MOBILE LEGENDS: BANG BANG",emoji:"⚔️",colors:["#1261ad","#0a1830"],packages:[["86 Diamonds",20000],["172 Diamonds",39000],["257 Diamonds",57000],["344 Diamonds",76000],["706 Diamonds",150000],["Weekly Pass",30000]]},
- {name:"Free Fire",logo:"FREE FIRE",emoji:"🔥",colors:["#db4a17","#38120b"],packages:[["70 Diamonds",10000],["140 Diamonds",20000],["355 Diamonds",50000],["720 Diamonds",100000],["1000 Diamonds",140000],["Membership",30000]]},
- {name:"PUBG Mobile",logo:"PUBG MOBILE",emoji:"🎯",colors:["#b18b39","#282217"],packages:[["60 UC",16000],["325 UC",75000],["660 UC",145000],["1800 UC",370000],["3850 UC",750000],["8100 UC",1500000]]},
- {name:"Genshin Impact",logo:"GENSHIN IMPACT",emoji:"✨",colors:["#5577b8","#15213a"],packages:[["60 Genesis",16000],["300 + 30",79000],["980 + 110",249000],["1980 + 260",499000],["Blessing",79000],["3280 + 600",799000]]},
- {name:"Honor of Kings",logo:"HONOR OF KINGS",emoji:"👑",colors:["#8e5a28","#25180c"],packages:[["80 Tokens",16000],["240 Tokens",49000],["400 Tokens",79000],["800 Tokens",159000],["1600 Tokens",319000],["Weekly Card",30000]]},
- {name:"Roblox",logo:"ROBLOX",emoji:"🧱",colors:["#555c67","#16191e"],packages:[["80 Robux",16000],["160 Robux",32000],["400 Robux",79000],["800 Robux",159000],["1700 Robux",319000],["Premium",99000]]},
+ {name:"Free Fire",logo:"FREE FIRE",type:"mobile",emoji:"🔥",colors:["#db4a17","#38120b"],packages:[["70 Diamonds",10000],["140 Diamonds",20000],["355 Diamonds",50000],["720 Diamonds",100000],["1000 Diamonds",140000],["Membership",30000]]},
+ {name:"PUBG Mobile",logo:"PUBG MOBILE",type:"mobile",emoji:"🎯",colors:["#b18b39","#282217"],packages:[["60 UC",16000],["325 UC",75000],["660 UC",145000],["1800 UC",370000],["3850 UC",750000],["8100 UC",1500000]]},
+ {name:"Genshin Impact",logo:"GENSHIN IMPACT",type:"mobile",emoji:"✨",colors:["#5577b8","#15213a"],packages:[["60 Genesis",16000],["300 + 30",79000],["980 + 110",249000],["1980 + 260",499000],["Blessing",79000],["3280 + 600",799000]]},
+ {name:"Honor of Kings",logo:"HONOR OF KINGS",type:"mobile",emoji:"👑",colors:["#8e5a28","#25180c"],packages:[["80 Tokens",16000],["240 Tokens",49000],["400 Tokens",79000],["800 Tokens",159000],["1600 Tokens",319000],["Weekly Card",30000]]},
+ {name:"Roblox",logo:"ROBLOX",type:"pc",emoji:"🧱",colors:["#555c67","#16191e"],packages:[["80 Robux",16000],["160 Robux",32000],["400 Robux",79000],["800 Robux",159000],["1700 Robux",319000],["Premium",99000]]},
  {name:"Call of Duty Mobile",logo:"CALL OF DUTY MOBILE",emoji:"💥",colors:["#596c45","#141b12"],packages:[["80 CP",16000],["420 CP",79000],["880 CP",159000],["2400 CP",399000],["5000 CP",799000],["Battle Pass",150000]]},
  {name:"League of Legends",logo:"LEAGUE OF LEGENDS",emoji:"🛡️",colors:["#287e9b","#0c1c2a"],packages:[["125 RP",16000],["420 RP",49000],["700 RP",79000],["1375 RP",149000],["2800 RP",299000],["5000 RP",499000]]}
 ];
 const paymentList=["DANA","OVO","QRIS","BCA","Mandiri","BRI"];
-let chosenGame=null,chosenPackage=null,chosenPayment=null;
+let chosenGame=null,chosenPackage=null,chosenPayment=null,activeCategory="all";
 const grid=document.getElementById("gameGrid");
 function renderGames(filter=""){
  grid.innerHTML="";
- games.filter(g=>g.name.toLowerCase().includes(filter.toLowerCase())).forEach((g,i)=>{
+ games.filter(g=>g.name.toLowerCase().includes(filter.toLowerCase())&&(activeCategory==="all"||g.type===activeCategory)).forEach((g,i)=>{
   const card=document.createElement("div");card.className="game"+(chosenGame===g?" selected":"");
   card.innerHTML=`<div class="gameArt" style="--c1:${g.colors[0]};--c2:${g.colors[1]}"><span class="gameEmoji">${g.emoji}</span><b>${g.logo}</b></div><div class="gameInfo"><h3>${g.name}</h3><small>Paket top up tersedia</small><div class="badge">PILIH GAME</div></div>`;
   card.onclick=()=>selectGame(g);grid.appendChild(card);
  });
 }
+document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.filter;document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===btn));renderGames(document.getElementById("search").value)}));
 function selectGame(g){chosenGame=g;chosenPackage=null;renderGames(document.getElementById("search").value);renderPackages();updateSummary();}
 function renderPackages(){
  const box=document.getElementById("nominals");box.innerHTML="";
@@ -112,10 +113,11 @@ function updateSummary(){
 document.getElementById("search").addEventListener("input",e=>renderGames(e.target.value));
 document.getElementById("player").addEventListener("input",updateSummary);
 document.getElementById("server").addEventListener("input",updateSummary);
+function escapeText(t){return String(t).replace(/[&<>"\\]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\\":"&#92;"}[c]||c))}
 document.getElementById("checkout").onclick=()=>{
  if(!chosenGame||!chosenPackage||!document.getElementById("player").value.trim()||!chosenPayment){alert("Pilih game, nominal, metode pembayaran, dan masukkan ID Player terlebih dahulu.");return}
- const player=document.getElementById("player").value.trim(),server=document.getElementById("server").value.trim();
- document.getElementById("toastContent").innerHTML=`<p><b>Game:</b> ${chosenGame.name}</p><p><b>ID:</b> ${player}</p><p><b>Server:</b> ${server||"-"}</p><p><b>Paket:</b> ${chosenPackage[0]}</p><p><b>Metode:</b> ${chosenPayment}</p><p><b>Total:</b> ${rupiah(chosenPackage[1])}</p><p style="color:#ffbd7b">Ini hanya demo. Tidak ada transaksi nyata yang dilakukan.</p>`;
+ const player=escapeText(document.getElementById("player").value.trim()),server=escapeText(document.getElementById("server").value.trim()),note=escapeText(document.getElementById("note")?.value||"");
+ document.getElementById("toastContent").innerHTML=`<p><b>Game:</b> ${chosenGame.name}</p><p><b>ID:</b> ${player}</p><p><b>Server:</b> ${server||"-"}</p><p><b>Catatan:</b> ${note||"-"}</p><p><b>Paket:</b> ${chosenPackage[0]}</p><p><b>Metode:</b> ${chosenPayment}</p><p><b>Total:</b> ${rupiah(chosenPackage[1])}</p><p style="color:#ffbd7b">Ini hanya demo. Tidak ada transaksi nyata yang dilakukan.</p>`;
  document.getElementById("toast").classList.add("show");
 };
 renderGames();renderPackages();renderPayments();updateSummary();
