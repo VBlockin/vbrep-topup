@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#210b35">
+  <title>Game Top Up — Toko Game Digital</title>
+  <meta name="description" content="Pilih game dan produk digital favoritmu.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+    <a class="brand" href="#"><span class="brand-mark">◆</span><span id="brandName">GAME TOP UP</span></a>
+    <button class="icon-btn search-btn" id="searchBtn" aria-label="Cari">⌕</button>
+  </header>
+
+  <nav class="nav-panel" id="navPanel">
+    <a href="#games">Semua Game</a><a href="#how">Cara Order</a><a href="#help">Bantuan</a>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">TOP UP GAME & PRODUK DIGITAL</p>
+      <h1>Isi ulang game favoritmu <span>lebih mudah.</span></h1>
+      <p class="hero-copy">Pilih game, pilih produk, lalu ikuti petunjuk pemesanan.</p>
+      <a class="hero-link" href="#games">Lihat katalog <span>→</span></a>
+    </section>
+
+    <section class="catalog section" id="games">
+      <div class="section-head">
+        <div><p class="eyebrow">KATALOG</p><h2>Pilih produk</h2></div>
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari game atau voucher..."></label>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="Semua">Semua</button>
+        <button class="filter" data-filter="Game">Game</button>
+        <button class="filter" data-filter="Voucher">Voucher</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>Produk tidak ditemukan. Coba kata kunci lain.</p>
+    </section>
+
+    <section class="how section" id="how">
+      <p class="eyebrow">MUDAH & JELAS</p><h2>Cara pemesanan</h2>
+      <div class="steps">
+        <article><b>01</b><h3>Pilih produk</h3><p>Pilih game atau voucher dari katalog.</p></article>
+        <article><b>02</b><h3>Isi data</h3><p>Masukkan ID game atau detail produk yang diperlukan.</p></article>
+        <article><b>03</b><h3>Konfirmasi</h3><p>Hubungi admin untuk mengecek pesanan dan metode pembayaran.</p></article>
+      </div>
+    </section>
+
+    <section class="notice section" id="help">
+      <div><p class="eyebrow">INFORMASI</p><h2>Butuh bantuan?</h2><p>Hubungi admin toko melalui WhatsApp setelah nomor admin diatur oleh pemilik website.</p></div>
+      <a class="outline-btn" id="helpLink" href="#">Hubungi admin</a>
+    </section>
+  </main>
+
+  <footer><span>© <span id="year"></span> <span id="footerBrand">GAME TOP UP</span></span><span>Website katalog independen.</span></footer>
+
+  <dialog id="orderDialog">
+    <form method="dialog" class="dialog-card" id="orderForm">
+      <button class="close-btn" value="cancel" aria-label="Tutup">×</button>
+      <p class="eyebrow">FORM PEMESANAN</p>
+      <h2 id="dialogTitle">Pilih produk</h2>
+      <p class="muted" id="dialogDescription">Lengkapi detail pesanan.</p>
+      <label>Nama / nickname<input id="customerName" required placeholder="Nama kamu"></label>
+      <label>ID game / detail produk<input id="playerId" required placeholder="Masukkan ID atau detail"></label>
+      <label>Nominal / pilihan<input id="productChoice" required placeholder="Contoh: 86 Diamonds"></label>
+      <label>Catatan (opsional)<textarea id="notes" rows="2" placeholder="Catatan tambahan"></textarea></label>
+      <p class="safety-note">Jangan masukkan password, PIN, kode OTP, atau data rahasia akun. Form ini hanya menyiapkan pesan order dan belum memproses pembayaran.</p>
+      <button class="primary-btn" type="submit">Lanjutkan ke WhatsApp</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
